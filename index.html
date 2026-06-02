@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Velora.id - Pemesanan Papan Ucapan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#booking" aria-label="Velora.id">
+        <img class="brand-logo" src="assets/logo-velora.jpeg" alt="Logo Velora.id" />
+        <span>
+          <strong>Velora.id</strong>
+          <small>Convex mirror & akrilik board rental</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#booking">Booking</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#payment">Payment</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="booking">
+        <div class="hero-media" aria-label="Koleksi papan ucapan Velora.id"></div>
+        <div class="hero-content">
+          <img class="hero-logo" src="assets/logo-velora.jpeg" alt="Velora.id Beauty Reflections" />
+          <p class="eyebrow">Velora.id</p>
+          <h1>Sewa papan ucapan untuk momen spesialmu.</h1>
+          <p class="intro">
+            Cek tanggal, pilih kebutuhan acara dan jenis papan, lalu sistem langsung
+            menampilkan harga dan format pesanan yang siap dikirim ke admin.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#form-pesan">Buat Pesanan</a>
+            <a class="button ghost" href="#cek-jadwal">Cek Tanggal</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Pemesanan</p>
+          <h2>Cek ketersediaan dan isi detail order</h2>
+        </div>
+
+        <div class="booking-grid">
+          <aside class="availability" id="cek-jadwal">
+            <h3>Cek ketersediaan</h3>
+            <label for="cekTanggal">Tanggal sewa</label>
+            <input id="cekTanggal" type="date" />
+            <label for="cekPapan">Jenis papan</label>
+            <select id="cekPapan">
+              <option value="Convex">Convex</option>
+              <option value="Papan Bulat">Papan Bulat</option>
+              <option value="Papan Kubah">Papan Kubah</option>
+            </select>
+            <div class="stock-result" id="stockResult">
+              Pilih tanggal untuk melihat slot yang tersedia.
+            </div>
+            <div class="stock-note">
+              Admin dapat mengubah status pesanan di rekap, lalu ketersediaan akan
+              ikut menyesuaikan.
+            </div>
+          </aside>
+
+          <form class="order-form" id="form-pesan">
+            <div class="form-head">
+              <h3>Format pesanan</h3>
+              <span id="priceBadge">Harga otomatis</span>
+            </div>
+
+            <div class="fields">
+              <label>Nama penyewa
+                <input name="nama" required placeholder="Nama lengkap" />
+              </label>
+              <label>No. Hp
+                <input name="hp" required inputmode="tel" placeholder="08xxxxxxxxxx" />
+              </label>
+              <label>Identitas
+                <select name="identitas" required>
+                  <option value="">Pilih identitas</option>
+                  <option>KTP</option>
+                  <option>SIM</option>
+                  <option>KTM</option>
+                </select>
+              </label>
+              <label>Tanggal sewa
+                <input name="tanggal" type="date" required />
+              </label>
+              <label>Jam
+                <input name="jam" type="time" required />
+              </label>
+              <label>Durasi sewa
+                <select name="durasi" required>
+                  <option>6 jam</option>
+                  <option>1 hari</option>
+                  <option>Lain-lain, hubungi admin</option>
+                </select>
+              </label>
+              <label class="full">Lokasi
+                <input name="lokasi" required placeholder="Alamat lengkap lokasi acara" />
+              </label>
+              <label>Warna bunga
+                <select name="bunga" required>
+                  <option>Pink</option>
+                  <option>Merah</option>
+                  <option>Biru</option>
+                  <option>Coklat/Cream</option>
+                </select>
+              </label>
+              <label>Kebutuhan acara
+                <select name="acara" required>
+                  <option>Sidang</option>
+                  <option>Wedding</option>
+                  <option>Lamaran</option>
+                  <option>Event</option>
+                </select>
+              </label>
+              <label>Jenis papan
+                <select name="papan" required>
+                  <option>Convex</option>
+                  <option>Papan Bulat</option>
+                  <option>Papan Kubah</option>
+                </select>
+              </label>
+              <label class="full">Ucapan
+                <textarea name="ucapan" rows="4" required placeholder="Congratulations Unofficially Muhammad Rizki, S.M. Selamat atas gelar barunya"></textarea>
+              </label>
+            </div>
+
+            <div class="summary-strip">
+              <div>
+                <small>Total harga</small>
+                <strong id="totalHarga">Rp85.000</strong>
+              </div>
+              <div>
+                <small>DP minimal 50%</small>
+                <strong id="dpHarga">Rp42.500</strong>
+              </div>
+              <div>
+                <small>Status tanggal</small>
+                <strong id="formAvailability">Belum dicek</strong>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button primary" type="submit">Simpan Pesanan</button>
+              <button class="button ghost" type="button" id="copyOrder">Salin Format</button>
+              <a class="button whatsapp" id="waLink" target="_blank" rel="noreferrer">Kirim WhatsApp</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="collection" id="koleksi">
+        <div class="section-heading">
+          <p class="eyebrow">Koleksi Velora</p>
+          <h2>Model convex mirror, papan bulat, dan papan kubah</h2>
+        </div>
+        <div class="gallery">
+          <figure><img src="assets/foto1.jpeg" alt="Koleksi papan ucapan Velora dengan beberapa model" /><figcaption>Mix koleksi</figcaption></figure>
+          <figure><img src="assets/foto2.jpeg" alt="Papan convex mirror Velora warna pink" /><figcaption>Convex pink</figcaption></figure>
+          <figure><img src="assets/foto3.jpeg" alt="Papan convex mirror Velora outdoor" /><figcaption>Convex outdoor</figcaption></figure>
+          <figure><img src="assets/foto4.jpeg" alt="Papan kubah Velora warna merah" /><figcaption>Papan kubah</figcaption></figure>
+          <figure><img src="assets/foto5.jpeg" alt="Papan bulat Velora warna pink" /><figcaption>Papan bulat</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="payment" id="payment">
+        <div>
+          <p class="eyebrow">Pembayaran</p>
+          <h2>Rekening DP atau pelunasan</h2>
+          <p class="muted">
+            Order minimal harus DP 50% atau bisa lunas 100% dari harga sewa. Jika
+            pesan tetapi tidak melakukan minimal DP, dianggap tidak pesan.
+          </p>
+        </div>
+        <div class="payment-list">
+          <article>
+            <span>SeaBank</span>
+            <strong>901335307677</strong>
+            <small>A.n Saifullah</small>
+            <button type="button" data-copy="901335307677">Salin</button>
+          </article>
+          <article>
+            <span>DANA</span>
+            <strong>085747480993</strong>
+            <small>A.n Saifullah</small>
+            <button type="button" data-copy="085747480993">Salin</button>
+          </article>
+        </div>
+        <div class="notes">
+          <p><strong>NB:</strong> Kirim bukti DP/Pelunasan ke admin Velora.id.</p>
+          <p>Banyak model di IG <strong>@velora.id</strong>, silakan screenshot request ke admin. Free request.</p>
+        </div>
+      </section>
+
+      <section class="admin" id="admin">
+        <div class="section-heading">
+          <p class="eyebrow">Admin</p>
+          <h2>Rekap pesanan</h2>
+        </div>
+        <div class="admin-toolbar">
+          <input id="adminToken" type="password" placeholder="Token admin Google Sheets" />
+          <button class="button primary" type="button" id="loadSheetOrders">Muat dari Sheet</button>
+          <input id="adminSearch" placeholder="Cari nama, hp, tanggal, lokasi" />
+          <button class="button ghost" type="button" id="exportCsv">Export CSV</button>
+          <button class="button danger" type="button" id="seedReset">Reset Demo</button>
+        </div>
+        <p class="admin-hint" id="sheetStatus">Mode demo lokal. Isi URL Apps Script di config.js agar terhubung ke Google Sheets.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Tanggal & jam</th>
+                <th>Acara</th>
+                <th>Papan</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="editDialog">
+      <form method="dialog" class="edit-card">
+        <h3>Edit pesanan</h3>
+        <input type="hidden" id="editId" />
+        <label>Status
+          <select id="editStatus">
+            <option>Menunggu DP</option>
+            <option>DP Masuk</option>
+            <option>Lunas</option>
+            <option>Selesai</option>
+            <option>Batal</option>
+          </select>
+        </label>
+        <label>Catatan admin
+          <textarea id="editNote" rows="3" placeholder="Contoh: bukti DP sudah diterima"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="button primary" id="saveEdit" type="button">Simpan</button>
+          <button class="button ghost" type="submit">Tutup</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
